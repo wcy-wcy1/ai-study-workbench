@@ -1,0 +1,25 @@
+{
+  "name": "AI 工程师通关工作台",
+  "short_name": "AI 工作台",
+  "description": "AI 工程师 11 模块通关学习、思维导图、2026 大厂 Agent + 后端/Java 八股与 77 节原课全文转写工作台",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#e7e6e2",
+  "theme_color": "#e7e6e2",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
