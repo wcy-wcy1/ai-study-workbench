@@ -638,6 +638,97 @@ body[data-theme="dark"] .poster-fig img{
 }
 .poster-fig.iv-mini{max-width:560px}
 
+/* Interactive Apple Keynote Step-by-Step Animated Player */
+.anim-stage{
+  padding:20px 22px;border-radius:var(--r-xl);
+  background:var(--glass-strong);border:1px solid var(--glass-rim);
+  box-shadow:var(--glass-shadow);
+  display:grid;gap:16px;
+}
+.anim-track-wrap{position:relative;display:grid;gap:10px}
+.anim-rail{
+  height:4px;border-radius:999px;background:var(--glass-line);overflow:hidden;
+}
+.anim-rail-fill{
+  height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg, var(--ink) 0%, var(--ok) 100%);
+  transition:width .42s cubic-bezier(.22,1,.36,1);
+}
+.anim-nodes{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;scrollbar-width:thin}
+.anim-node{
+  flex:1 1 0;min-width:82px;padding:7px 7px;border-radius:var(--r-md);
+  border:1px solid var(--glass-line);background:var(--glass-sub);
+  display:flex;align-items:center;gap:6px;text-align:left;justify-content:flex-start;
+  color:var(--ink-2);transition:all .2s cubic-bezier(.22,1,.36,1);
+}
+.anim-node:hover{border-color:var(--ink);color:var(--ink)}
+.anim-node.passed{border-color:var(--ok-border);background:var(--ok-soft);color:var(--ok)}
+.anim-node.active{
+  border-color:var(--ink);background:var(--glass-strong);color:var(--ink);font-weight:650;
+  box-shadow:var(--glass-pill-shadow);transform:translateY(-1px);
+}
+.anim-dot{
+  width:24px;height:24px;border-radius:999px;flex:none;
+  display:grid;place-items:center;font:700 11px var(--mono);
+  background:var(--glass-strong);border:1px solid var(--glass-line-strong);color:var(--ink-2);
+}
+.anim-node.passed .anim-dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.anim-node.active .anim-dot{
+  background:var(--ink);border-color:var(--ink);color:#fff;
+  animation:animPulse 1.8s ease-out infinite;
+}
+body[data-theme="dark"] .anim-node.active .anim-dot{color:#141416}
+.anim-node-lbl{font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.anim-timer-track{height:2.5px;border-radius:999px;background:var(--glass-line);overflow:hidden}
+.anim-timer-bar{height:100%;width:0;background:var(--ok);border-radius:999px}
+.anim-canvas{
+  min-height:240px;padding:18px 20px;border-radius:var(--r-lg);
+  background:var(--glass-sub);border:1px solid var(--glass-line);
+}
+.anim-slide-inner{display:grid;gap:14px;animation:animSlideIn .34s cubic-bezier(.22,1,.36,1) both}
+.anim-slide-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-3)}
+.anim-step-badge{
+  padding:2px 10px;border-radius:999px;font:600 11.5px var(--mono);
+  background:var(--ink);color:#fff;
+}
+body[data-theme="dark"] .anim-step-badge{color:#141416}
+.anim-step-badge.finale{background:var(--ok);color:#fff}
+.anim-slide-title{font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.35}
+.anim-slide-grid{display:grid;gap:14px;align-items:start}
+.anim-slide-grid.has-media{grid-template-columns:minmax(0,1.25fr) minmax(220px,0.85fr)}
+.anim-bullets{display:grid;gap:9px}
+.anim-bullet{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:11px 14px;border-radius:var(--r-md);
+  background:var(--glass-strong);border:1px solid var(--glass-line);
+  box-shadow:var(--glass-shadow-sm);
+  animation:animCardRise .38s cubic-bezier(.22,1,.36,1) both;
+}
+.anim-b-num{
+  width:22px;height:22px;border-radius:999px;flex:none;margin-top:2px;
+  background:var(--glass-sub);border:1px solid var(--glass-line-strong);
+  font:700 11px var(--mono);color:var(--ink-2);display:grid;place-items:center;
+}
+.anim-bullet p{font-size:14.2px;line-height:1.72;color:var(--ink)}
+.anim-lead{font-weight:650;color:var(--ink)}
+.anim-bullet code,.lec-points code,.lec-pitfalls code,.lec-takeaway code{
+  padding:1px 6px;border-radius:5px;margin:0 1px;
+  background:var(--glass-sub);border:1px solid var(--glass-line);
+  font:500 0.87em var(--mono);color:var(--ink);
+}
+.anim-finale-grid{display:grid;gap:12px}
+.anim-finale-grid .lec-pitfalls,.anim-finale-grid .lec-takeaway{display:grid}
+.anim-controls{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  padding-top:4px;border-top:1px solid var(--glass-line);
+}
+.anim-prog-lbl{margin-left:auto;font:600 12px var(--mono);color:var(--ink-3)}
+@keyframes animSlideIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes animCardRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes animPulse{0%{box-shadow:0 0 0 0 rgba(46,107,77,0.42)}70%{box-shadow:0 0 0 7px rgba(46,107,77,0)}100%{box-shadow:0 0 0 0 rgba(46,107,77,0)}}
+@media(max-width:960px){.anim-slide-grid.has-media{grid-template-columns:1fr}}
+@media(max-width:680px){.anim-node{flex:0 0 112px;min-width:112px}}
+
 /* Full-screen Apple Lightbox for Zooming Slides */
 dialog.lightbox{
   width:min(96vw,1120px);max-width:none;padding:0;border-radius:var(--r-xl);
@@ -1727,6 +1818,278 @@ function renderLectureRoadmap(outline) {
   return box;
 }
 
+/* Interactive Apple Keynote Step-by-Step Animated Walkthrough Player for all 77 Lessons */
+let activeAnimTimer = null;
+function stopLectureAnim() {
+  if (activeAnimTimer) { clearInterval(activeAnimTimer); activeAnimTimer = null; }
+}
+
+function renderLectureAnimator(lessonId, title, summary, lib, openZoom) {
+  stopLectureAnim();
+  const outline = (summary && summary.outline) || [];
+  const slides = [];
+  const availFrames = new Set((lib && lib.slides) || []);
+
+  outline.forEach((ch, idx) => {
+    slides.push({
+      kind: 'chapter',
+      badge: String(idx + 1).padStart(2, '0'),
+      time: ch.time || '',
+      title: ch.title,
+      points: ch.points || [],
+      frameSrc: availFrames.has(idx) ? `课堂工坊/章节配图/${lessonId}_${idx}.webp` : null
+    });
+  });
+  slides.push({
+    kind: 'finale',
+    badge: '★',
+    time: '总结复盘',
+    title: '实战避坑与掌握自检',
+    pitfalls: (summary && summary.pitfalls) || [],
+    takeaway: (summary && summary.takeaway) || '',
+    posterSrc: `课堂工坊/原课图解/${lessonId}.webp`
+  });
+
+  let cur = 0;
+  let playing = false;
+  let fast = false;
+  const stepMs = () => (fast ? 3000 : 4800);
+
+  const stage = document.createElement('section');
+  stage.className = 'anim-stage';
+  stage.setAttribute('aria-label', '动态分步动画演示');
+
+  // Top animated pipeline track
+  const trackWrap = document.createElement('div');
+  trackWrap.className = 'anim-track-wrap';
+  const rail = document.createElement('div');
+  rail.className = 'anim-rail';
+  const railFill = document.createElement('div');
+  railFill.className = 'anim-rail-fill';
+  rail.append(railFill);
+
+  const nodesRow = document.createElement('div');
+  nodesRow.className = 'anim-nodes';
+  const nodeBtns = slides.map((sl, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'anim-node';
+    const dot = document.createElement('span');
+    dot.className = 'anim-dot';
+    dot.textContent = sl.badge;
+    const lbl = document.createElement('span');
+    lbl.className = 'anim-node-lbl';
+    lbl.textContent = sl.title;
+    b.append(dot, lbl);
+    b.onclick = () => { cur = i; renderSlide(); if (playing) restartTimer(); };
+    nodesRow.append(b);
+    return b;
+  });
+  trackWrap.append(rail, nodesRow);
+
+  // Auto-play progress hairline
+  const timerTrack = document.createElement('div');
+  timerTrack.className = 'anim-timer-track';
+  const timerBar = document.createElement('div');
+  timerBar.className = 'anim-timer-bar';
+  timerTrack.append(timerBar);
+
+  // Animated Spotlight Slide Canvas
+  const canvas = document.createElement('div');
+  canvas.className = 'anim-canvas';
+
+  // Transport Controls
+  const ctrlBar = document.createElement('div');
+  ctrlBar.className = 'anim-controls';
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button'; prevBtn.className = 'btn mini'; prevBtn.textContent = '◀ 上一步';
+  const playBtn = document.createElement('button');
+  playBtn.type = 'button'; playBtn.className = 'btn primary mini'; playBtn.textContent = '▶ 自动播放动画';
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button'; nextBtn.className = 'btn mini'; nextBtn.textContent = '下一步 ▶';
+  const speedBtn = document.createElement('button');
+  speedBtn.type = 'button'; speedBtn.className = 'btn mini ghost'; speedBtn.textContent = '速度 1.0x';
+  const progLbl = document.createElement('span');
+  progLbl.className = 'anim-prog-lbl';
+
+  const restartTimer = () => {
+    stopLectureAnim();
+    if (!playing) { timerBar.style.transition = 'none'; timerBar.style.width = '0%'; return; }
+    const ms = stepMs();
+    timerBar.style.transition = 'none';
+    timerBar.style.width = '0%';
+    void timerBar.offsetWidth;
+    timerBar.style.transition = `width ${ms}ms linear`;
+    timerBar.style.width = '100%';
+    activeAnimTimer = setInterval(() => {
+      if (!document.body.contains(stage)) { stopLectureAnim(); return; }
+      if (cur < slides.length - 1) {
+        cur++;
+        renderSlide();
+        timerBar.style.transition = 'none';
+        timerBar.style.width = '0%';
+        void timerBar.offsetWidth;
+        timerBar.style.transition = `width ${ms}ms linear`;
+        timerBar.style.width = '100%';
+      } else {
+        playing = false;
+        stopLectureAnim();
+        syncCtrl();
+      }
+    }, ms);
+  };
+
+  function syncCtrl() {
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === slides.length - 1;
+    playBtn.textContent = playing ? '⏸ 暂停演示' : (cur === slides.length - 1 ? '↻ 重播全课动画' : '▶ 自动播放动画');
+    speedBtn.textContent = fast ? '速度 1.5x' : '速度 1.0x';
+    progLbl.textContent = `第 ${cur + 1} / ${slides.length} 幕`;
+    const pct = slides.length > 1 ? (cur / (slides.length - 1)) * 100 : 100;
+    railFill.style.width = pct + '%';
+    nodeBtns.forEach((b, i) => {
+      b.classList.toggle('active', i === cur);
+      b.classList.toggle('passed', i < cur);
+    });
+  }
+
+  function appendRich(el, raw, boldLead) {
+    const str = String(raw || '');
+    let rest = str;
+    if (boldLead) {
+      const m = str.match(/^([^：:]{2,26}[：:])\s*(.*)$/);
+      if (m) {
+        const b = document.createElement('strong');
+        b.className = 'anim-lead';
+        b.textContent = m[1];
+        el.append(b, document.createTextNode(' '));
+        rest = m[2];
+      }
+    }
+    const parts = rest.split(/(`[^`]+`)/g);
+    parts.forEach(p => {
+      if (!p) return;
+      if (p.length >= 2 && p[0] === '`' && p[p.length - 1] === '`') {
+        const c = document.createElement('code');
+        c.textContent = p.slice(1, -1);
+        el.append(c);
+      } else {
+        el.append(document.createTextNode(p));
+      }
+    });
+  }
+
+  function renderSlide() {
+    const sl = slides[cur];
+    const card = document.createElement('div');
+    card.className = 'anim-slide-inner';
+
+    const meta = document.createElement('div');
+    meta.className = 'anim-slide-meta';
+    const bdg = document.createElement('span');
+    bdg.className = 'anim-step-badge' + (sl.kind === 'finale' ? ' finale' : '');
+    bdg.textContent = sl.kind === 'finale' ? '★ 终幕总结' : `STEP ${sl.badge} · ${sl.time}`;
+    const cName = document.createElement('span');
+    cName.textContent = title;
+    meta.append(bdg, cName);
+
+    const h3 = document.createElement('h3');
+    h3.className = 'anim-slide-title';
+    h3.textContent = sl.title;
+    card.append(meta, h3);
+
+    if (sl.kind === 'chapter') {
+      const grid = document.createElement('div');
+      grid.className = 'anim-slide-grid' + (sl.frameSrc ? ' has-media' : '');
+      const list = document.createElement('div');
+      list.className = 'anim-bullets';
+      sl.points.forEach((pt, pi) => {
+        const item = document.createElement('div');
+        item.className = 'anim-bullet';
+        item.style.animationDelay = (80 + pi * 110) + 'ms';
+        const num = document.createElement('span');
+        num.className = 'anim-b-num';
+        num.textContent = String(pi + 1);
+        const txt = document.createElement('p');
+        appendRich(txt, pt, true);
+        item.append(num, txt);
+        list.append(item);
+      });
+      grid.append(list);
+      if (sl.frameSrc) {
+        const fig = document.createElement('button');
+        fig.type = 'button';
+        fig.className = 'slide-fig anim-side-fig';
+        fig.onclick = () => openZoom && openZoom(sl.frameSrc, `${sl.badge} ${sl.title}`);
+        const img = document.createElement('img');
+        img.src = sl.frameSrc; img.alt = sl.title;
+        fig.append(img, Object.assign(document.createElement('span'), { className: 'slide-cap', textContent: '原课对应画面 · 点击放大' }));
+        grid.append(fig);
+      }
+      card.append(grid);
+    } else {
+      const fin = document.createElement('div');
+      fin.className = 'anim-finale-grid';
+      if (sl.pitfalls.length) {
+        const pf = document.createElement('div');
+        pf.className = 'lec-pitfalls anim-bullet';
+        pf.style.animationDelay = '80ms';
+        const ul = document.createElement('ul');
+        sl.pitfalls.forEach(x => { const li = document.createElement('li'); appendRich(li, x, true); ul.append(li); });
+        pf.append(Object.assign(document.createElement('strong'), { textContent: '实战避坑红线' }), ul);
+        fin.append(pf);
+      }
+      if (sl.takeaway) {
+        const tk = document.createElement('div');
+        tk.className = 'lec-takeaway anim-bullet';
+        tk.style.animationDelay = '190ms';
+        const tp = document.createElement('p');
+        appendRich(tp, sl.takeaway, false);
+        tk.append(
+          Object.assign(document.createElement('strong'), { textContent: '学完检验 / 面试一句话复盘' }),
+          tp
+        );
+        fin.append(tk);
+      }
+      const pBtn = document.createElement('button');
+      pBtn.type = 'button'; pBtn.className = 'btn mini anim-bullet';
+      pBtn.style.animationDelay = '280ms';
+      pBtn.style.justifySelf = 'start';
+      pBtn.textContent = '查看本课一图全景海报 ⤢';
+      pBtn.onclick = () => openZoom && openZoom(sl.posterSrc, title + ' · 全景信息图');
+      fin.append(pBtn);
+      card.append(fin);
+    }
+
+    canvas.replaceChildren(card);
+    syncCtrl();
+  }
+
+  prevBtn.onclick = () => { if (cur > 0) { cur--; renderSlide(); if (playing) restartTimer(); } };
+  nextBtn.onclick = () => { if (cur < slides.length - 1) { cur++; renderSlide(); if (playing) restartTimer(); } };
+  playBtn.onclick = () => {
+    if (playing) {
+      playing = false;
+      stopLectureAnim();
+      timerBar.style.transition = 'none';
+      timerBar.style.width = '0%';
+      syncCtrl();
+    } else {
+      if (cur === slides.length - 1) cur = 0;
+      playing = true;
+      renderSlide();
+      restartTimer();
+    }
+  };
+  speedBtn.onclick = () => { fast = !fast; syncCtrl(); if (playing) restartTimer(); };
+
+  ctrlBar.append(prevBtn, playBtn, nextBtn, speedBtn, progLbl);
+  stage.append(trackWrap, timerTrack, canvas, ctrlBar);
+  renderSlide();
+  return stage;
+}
+
+
 
 (() => {
   const $ = s => document.querySelector(s);
@@ -2119,6 +2482,7 @@ function renderLectureRoadmap(outline) {
     ['learn', 'mindmap', 'interview', 'videos'].forEach(v => { $('#view-' + v).hidden = v !== view; });
     $('#menuBtn').style.display = view === 'learn' ? '' : 'none';
     toggleDrawer(false);
+    if (typeof stopLectureAnim === 'function') stopLectureAnim();
     if (view === 'learn') renderLearnView();
     else if (view === 'mindmap') renderMindmapView();
     else if (view === 'interview') renderInterviewView();
@@ -3496,7 +3860,7 @@ function renderLectureRoadmap(outline) {
         node('h2', '', curV.title)
       );
       const tabs = node('div', 'sub-tabs');
-      ['本课知识点精讲', '随堂自测'].forEach((t, i) => {
+      ['一图全景精讲', '▶ 动态分步演示', '随堂自测'].forEach((t, i) => {
         const b = control(t, () => { activeVideoTab = i; renderVideosView(); }, 'sub-tab');
         b.setAttribute('aria-pressed', activeVideoTab === i);
         tabs.append(b);
@@ -3507,7 +3871,8 @@ function renderLectureRoadmap(outline) {
       body.style.display = 'grid'; body.style.gap = '14px';
       right.append(body);
 
-      if (activeVideoTab === 1) {
+      if (typeof stopLectureAnim === 'function') stopLectureAnim();
+      if (activeVideoTab === 2) {
         const form = node('form', 'solve-form');
         const inp = node('input');
         inp.type = 'text'; inp.autocomplete = 'off'; inp.placeholder = '输入你的答案'; inp.required = true;
@@ -3530,6 +3895,14 @@ function renderLectureRoadmap(outline) {
         };
         form.append(node('p', 'code-task', lib.q), inp, acts, fb);
         body.append(form);
+      } else if (activeVideoTab === 1 && sum && sum.outline && sum.outline.length && typeof renderLectureAnimator === 'function') {
+        body.append(renderLectureAnimator(curV.id, curV.title, sum, lib, openLightbox));
+        const lecActs = node('div', 'lec-actions');
+        lecActs.append(
+          control('切回一图全景精讲', () => { activeVideoTab = 0; renderVideosView(); }, 'btn'),
+          control('做本节随堂自测', () => { activeVideoTab = 2; renderVideosView(); }, 'btn primary')
+        );
+        body.append(lecActs);
       } else {
         if (sum && sum.outline && sum.outline.length) {
           const tldrBox = node('div', 'lec-tldr');
@@ -3538,26 +3911,28 @@ function renderLectureRoadmap(outline) {
           tldrBox.append(th, node('p', '', sum.tldr));
           body.append(tldrBox);
 
+          // Hero bespoke Apple Keynote Infographic Poster for EVERY one of the 77 original lessons!
+          const posterSrc = `课堂工坊/原课图解/${curV.id}.webp`;
+          const posterCap = `${curV.title} · 知识点全景信息图`;
+          const pBtn = node('button', 'poster-fig');
+          pBtn.type = 'button';
+          pBtn.onclick = () => openLightbox(posterSrc, posterCap);
+          const pImg = node('img');
+          pImg.src = posterSrc; pImg.alt = posterCap;
+          const pBar = node('span', 'poster-cap');
+          pBar.append(node('span', '', '本课定制全景信息图 · 提炼核心知识骨架'), node('span', '', '点击全屏放大 ⤢'));
+          pBtn.append(pImg, pBar);
+          body.append(pBtn);
+
+          const quickAnimBar = node('div', 'lec-actions');
+          quickAnimBar.append(control('▶ 开启本课动态分步演示动画', () => { activeVideoTab = 1; renderVideosView(); }, 'btn primary'));
+          body.append(quickAnimBar);
+
           if (typeof renderLectureRoadmap === 'function') {
             body.append(renderLectureRoadmap(sum.outline));
           }
 
-          if (lib.pic) {
-            const heroStrip = node('div', 'slide-strip single');
-            const fig = node('button', 'slide-fig');
-            fig.type = 'button';
-            const heroSrc = '课堂工坊/回看片段/' + curV.id + '.jpg';
-            const heroCap = `课堂核心图解画面（${fmt(lib.at)}）· ${lib.note}`;
-            fig.onclick = () => openLightbox(heroSrc, heroCap);
-            const img = node('img');
-            img.src = heroSrc; img.alt = heroCap;
-            fig.append(img, node('span', 'slide-cap', `课堂核心图示（${fmt(lib.at)}）· 点击全屏放大`));
-            heroStrip.append(fig);
-            body.append(heroStrip);
-          }
-
           const chWrap = node('div', 'lec-chapters');
-          const availSlides = new Set(lib.slides || []);
           sum.outline.forEach((secObj, idx) => {
             const card = node('article', 'lec-chapter');
             card.id = 'lec-ch-' + idx;
@@ -3565,41 +3940,77 @@ function renderLectureRoadmap(outline) {
             const chTitle = node('div', 'lec-chapter-title');
             chTitle.append(node('span', 'lec-chapter-num', num2(idx)), node('span', '', secObj.title));
             chHead.append(chTitle, mkVideoLink(parseTimeToSec(secObj.time), (isHostedWeb ? '' : '▶ ') + secObj.time));
-
-            const hasSlide = availSlides.has(idx);
-            const chBody = node('div', 'lec-chapter-body' + (hasSlide ? ' with-slide' : ''));
+            const mkRich = (tag, raw, boldLead) => {
+              const el = document.createElement(tag);
+              let rest = String(raw || '');
+              if (boldLead) {
+                const m = rest.match(/^([^：:]{2,26}[：:])\s*(.*)$/);
+                if (m) { el.append(node('strong', 'anim-lead', m[1]), document.createTextNode(' ')); rest = m[2]; }
+              }
+              rest.split(/(`[^`]+`)/g).forEach(part => {
+                if (!part) return;
+                if (part.length >= 2 && part[0] === '`' && part[part.length - 1] === '`') el.append(node('code', '', part.slice(1, -1)));
+                else el.append(document.createTextNode(part));
+              });
+              return el;
+            };
             const ul = node('ul', 'lec-points');
-            (secObj.points || []).forEach(p => ul.append(node('li', '', p)));
-            chBody.append(ul);
-
-            if (hasSlide) {
-              const sSrc = `课堂工坊/章节配图/${curV.id}_${idx}.webp`;
-              const sCap = `${num2(idx)} ${secObj.title}（${secObj.time} 实拍课堂画面）`;
-              const fig = node('button', 'slide-fig chapter-slide');
-              fig.type = 'button';
-              fig.onclick = () => openLightbox(sSrc, sCap);
-              const img = node('img');
-              img.src = sSrc; img.alt = sCap; img.loading = 'lazy';
-              fig.append(img, node('span', 'slide-cap', '课堂配图 · 点击放大'));
-              chBody.append(fig);
-            }
-
-            card.append(chHead, chBody);
+            (secObj.points || []).forEach(p => ul.append(mkRich('li', p, true)));
+            card.append(chHead, ul);
             chWrap.append(card);
           });
           body.append(chWrap);
 
+          const mkRichText = (tag, raw, boldLead) => {
+            const el = document.createElement(tag);
+            let rest = String(raw || '');
+            if (boldLead) {
+              const m = rest.match(/^([^：:]{2,26}[：:])\s*(.*)$/);
+              if (m) { el.append(node('strong', 'anim-lead', m[1]), document.createTextNode(' ')); rest = m[2]; }
+            }
+            rest.split(/(`[^`]+`)/g).forEach(part => {
+              if (!part) return;
+              if (part.length >= 2 && part[0] === '`' && part[part.length - 1] === '`') el.append(node('code', '', part.slice(1, -1)));
+              else el.append(document.createTextNode(part));
+            });
+            return el;
+          };
           if (sum.pitfalls && sum.pitfalls.length) {
             const pf = node('div', 'lec-pitfalls');
             const ul = node('ul');
-            sum.pitfalls.forEach(x => ul.append(node('li', '', x)));
+            sum.pitfalls.forEach(x => ul.append(mkRichText('li', x, true)));
             pf.append(node('strong', '', '实战避坑与工程权衡'), ul);
             body.append(pf);
           }
           if (sum.takeaway) {
             const tk = node('div', 'lec-takeaway');
-            tk.append(node('strong', '', '学完自检 / 面试复盘'), node('p', '', sum.takeaway));
+            tk.append(node('strong', '', '学完自检 / 面试复盘'), mkRichText('p', sum.takeaway, false));
             body.append(tk);
+          }
+
+          // Optional clean secondary gallery for real instructor video screenshots (keeps main view spotless)
+          const refFrames = [];
+          if (lib.pic) refFrames.push({ src: '课堂工坊/回看片段/' + curV.id + '.jpg', cap: `课堂关键画面（${fmt(lib.at)}）` });
+          (lib.slides || []).forEach(n => {
+            const ch = sum.outline[n];
+            refFrames.push({ src: `课堂工坊/章节配图/${curV.id}_${n}.webp`, cap: ch ? `${num2(n)} ${ch.title}` : `章节画面 ${n + 1}` });
+          });
+          if (refFrames.length) {
+            const refDet = node('details', 'think-box');
+            refDet.append(node('summary', '', `对照原课老师实拍画面（共 ${refFrames.length} 张 PPT / 代码截图）`));
+            const sg = node('div', 'slide-strip');
+            sg.style.marginTop = '10px';
+            refFrames.forEach(rf => {
+              const fig = node('button', 'slide-fig');
+              fig.type = 'button';
+              fig.onclick = () => openLightbox(rf.src, rf.cap);
+              const img = node('img');
+              img.src = rf.src; img.alt = rf.cap; img.loading = 'lazy';
+              fig.append(img, node('span', 'slide-cap', rf.cap + ' · 放大'));
+              sg.append(fig);
+            });
+            refDet.append(sg);
+            body.append(refDet);
           }
         } else {
           const clip = node('div', 'clip-box');
@@ -3615,7 +4026,7 @@ function renderLectureRoadmap(outline) {
         }
 
         const lecActs = node('div', 'lec-actions');
-        lecActs.append(control('做本节随堂自测', () => { activeVideoTab = 1; renderVideosView(); }, 'btn primary'));
+        lecActs.append(control('做本节随堂自测', () => { activeVideoTab = 2; renderVideosView(); }, 'btn primary'));
         body.append(lecActs);
 
         // Collapsible secondary raw-transcript lookup drawer (lazy-loaded ONLY when expanded!)
@@ -3834,14 +4245,14 @@ function renderLectureRoadmap(outline) {
     }
     if (/^https?:$/i.test(location.protocol) && 'caches' in window) {
       const cacheStatus = node('span', 'prog-sub', '');
-      const cacheBtn = control('一键离线缓存 33 张原理图解 + 77 节资料', async () => {
+      const cacheBtn = control('一键离线缓存 110 张图解 + 77 节资料', async () => {
         cacheBtn.disabled = true;
         const urls = [];
         courseLessons.forEach((c, si) => c.lessons.forEach((_, li) => urls.push(`课堂工坊/知识图解/L${si}_${li}.webp`)));
         Object.values(library).forEach(it => {
+          urls.push(`课堂工坊/原课图解/${it.id}.webp`);
           if (it.has) urls.push('课堂工坊/逐课转写/' + it.id + '.js');
           if (it.pic) urls.push('课堂工坊/回看片段/' + it.id + '.jpg');
-          (it.slides || []).forEach(n => urls.push(`课堂工坊/章节配图/${it.id}_${n}.webp`));
         });
         let done = 0;
         const batch = 6;
