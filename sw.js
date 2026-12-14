@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-workbench-fd0ce3b6c1';
+const CACHE_NAME = 'ai-workbench-04f3cb3792';
 const CORE_ASSETS = [
   './',
   './index.html',
