@@ -608,6 +608,36 @@ body[data-theme="dark"] .lesson-pill.active{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
 
+/* Bespoke Apple Keynote Infographic Poster Card */
+.poster-fig{
+  width:100%;padding:0;overflow:hidden;border-radius:var(--r-lg);
+  border:1px solid var(--glass-line-strong);
+  background:#fbfbfd;
+  box-shadow:0 12px 32px -10px rgba(15,23,42,0.10), inset 0 1px 0 rgba(255,255,255,0.95);
+  display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:0;
+  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s ease;
+}
+.poster-fig:hover{transform:translateY(-1.5px);box-shadow:0 18px 40px -12px rgba(15,23,42,0.16)}
+.poster-fig img{
+  width:100%;display:block;aspect-ratio:16/9;object-fit:contain;
+  background:#fbfbfd;
+}
+body[data-theme="dark"] .poster-fig{
+  background:rgba(24,26,34,0.92);
+  border-color:rgba(255,255,255,0.14);
+}
+body[data-theme="dark"] .poster-fig img{
+  filter:brightness(0.93) contrast(1.03);
+}
+.poster-cap{
+  padding:9px 14px;
+  background:var(--glass-strong);
+  border-top:1px solid var(--glass-line);
+  font-size:12.5px;font-weight:500;color:var(--ink-2);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.poster-fig.iv-mini{max-width:560px}
+
 /* Full-screen Apple Lightbox for Zooming Slides */
 dialog.lightbox{
   width:min(96vw,1120px);max-width:none;padding:0;border-radius:var(--r-xl);
@@ -1616,88 +1646,39 @@ const LESSON_VISUAL_SPECS = {
 
 function renderLessonVisualCard(stageIdx, lessonIdx, openZoom) {
   const key = stageIdx + ':' + lessonIdx;
-  const spec = LESSON_VISUAL_SPECS[key];
   const slides = LESSON_SLIDE_MAP[key] || [];
   const wrap = document.createElement('div');
   wrap.className = 'visual-stack';
 
-  if (spec) {
-    const box = document.createElement('div');
-    box.className = 'vis-card';
-    if (spec.title) {
-      const t = document.createElement('div');
-      t.className = 'vis-title';
-      t.textContent = spec.title;
-      box.append(t);
-    }
-    if (spec.kind === 'flow') {
-      const row = document.createElement('div');
-      row.className = 'vis-flow';
-      spec.steps.forEach((st, i) => {
-        const n = document.createElement('div');
-        n.className = 'vis-step' + (st.tone ? ' tone-' + st.tone : '');
-        const k = document.createElement('span'); k.className = 'vis-k';
-        k.textContent = (i + 1 < spec.steps.length ? st.k + ' →' : st.k);
-        const v = document.createElement('strong'); v.className = 'vis-v'; v.textContent = st.v;
-        const s = document.createElement('small'); s.className = 'vis-sub'; s.textContent = st.sub;
-        n.append(k, v, s);
-        row.append(n);
-      });
-      box.append(row);
-    } else if (spec.kind === 'cards') {
-      const g = document.createElement('div');
-      g.className = 'vis-cards';
-      spec.items.forEach(it => {
-        const c = document.createElement('div');
-        c.className = 'vis-mini' + (it.tone ? ' tone-' + it.tone : '');
-        const tg = document.createElement('span'); tg.className = 'vis-tag'; tg.textContent = it.tag;
-        const hd = document.createElement('strong'); hd.className = 'vis-v'; hd.textContent = it.head;
-        const sb = document.createElement('small'); sb.className = 'vis-sub'; sb.textContent = it.sub;
-        c.append(tg, hd, sb);
-        g.append(c);
-      });
-      box.append(g);
-    } else if (spec.kind === 'compare') {
-      const g = document.createElement('div');
-      g.className = 'vis-compare';
-      [spec.left, spec.right].forEach(side => {
-        const col = document.createElement('div');
-        col.className = 'vis-col' + (side.tone ? ' tone-' + side.tone : '');
-        const hd = document.createElement('div'); hd.className = 'vis-col-head';
-        const tt = document.createElement('strong'); tt.textContent = side.title;
-        const bg = document.createElement('span'); bg.className = 'vis-tag'; bg.textContent = side.badge;
-        hd.append(tt, bg);
-        const ul = document.createElement('ul');
-        side.rows.forEach(r => { const li = document.createElement('li'); li.textContent = r; ul.append(li); });
-        col.append(hd, ul);
-        g.append(col);
-      });
-      box.append(g);
-    } else if (spec.kind === 'bars') {
-      const g = document.createElement('div');
-      g.className = 'vis-bars';
-      spec.bars.forEach(b => {
-        const r = document.createElement('div');
-        r.className = 'vis-bar-row';
-        const top = document.createElement('div'); top.className = 'vis-bar-top';
-        const lb = document.createElement('strong'); lb.textContent = b.label;
-        const nt = document.createElement('span'); nt.textContent = b.note;
-        top.append(lb, nt);
-        const tr = document.createElement('div'); tr.className = 'vis-bar-track';
-        const fl = document.createElement('div'); fl.className = 'vis-bar-fill' + (b.tone ? ' tone-' + b.tone : '');
-        fl.style.width = b.pct + '%';
-        tr.append(fl);
-        r.append(top, tr);
-        g.append(r);
-      });
-      box.append(g);
-    }
-    wrap.append(box);
-  }
+  // Hero bespoke Apple Keynote Infographic Poster (33/33 lessons covered)
+  const posterSrc = `课堂工坊/知识图解/L${stageIdx}_${lessonIdx}.webp`;
+  const posterCap = `第 ${String(stageIdx + 1).padStart(2, '0')} 模块 · 第 ${lessonIdx + 1} 节核心原理图解`;
+  const heroBtn = document.createElement('button');
+  heroBtn.type = 'button';
+  heroBtn.className = 'poster-fig';
+  heroBtn.onclick = () => openZoom && openZoom(posterSrc, posterCap);
+  const heroImg = document.createElement('img');
+  heroImg.src = posterSrc;
+  heroImg.alt = posterCap;
+  const heroBar = document.createElement('span');
+  heroBar.className = 'poster-cap';
+  const leftTxt = document.createElement('span');
+  leftTxt.textContent = '定制原理信息图 · 一图建立核心心智模型';
+  const rightTxt = document.createElement('span');
+  rightTxt.textContent = '点击全屏高清放大 ⤢';
+  heroBar.append(leftTxt, rightTxt);
+  heroBtn.append(heroImg, heroBar);
+  wrap.append(heroBtn);
 
+  // Optional secondary drawer for original lecture screenshot reference
   if (slides.length) {
+    const det = document.createElement('details');
+    det.className = 'think-box';
+    const sum = document.createElement('summary');
+    sum.textContent = `对照原课老师实拍画面（${slides.length} 张参考图）`;
     const sg = document.createElement('div');
     sg.className = 'slide-strip' + (slides.length === 1 ? ' single' : '');
+    sg.style.marginTop = '10px';
     slides.forEach(sl => {
       const fig = document.createElement('button');
       fig.type = 'button';
@@ -1711,7 +1692,8 @@ function renderLessonVisualCard(stageIdx, lessonIdx, openZoom) {
       fig.append(img, cap);
       sg.append(fig);
     });
-    wrap.append(sg);
+    det.append(sum, sg);
+    wrap.append(det);
   }
   return wrap;
 }
@@ -2357,7 +2339,7 @@ function renderLectureRoadmap(outline) {
 
     if (typeof renderLessonVisualCard === 'function') {
       const dw = node('div', 'block-wrap');
-      dw.append(node('div', 'block-label diagram', '图文直观拆解'), renderLessonVisualCard(currentStage, curLesson, openLightbox));
+      dw.append(node('div', 'block-label diagram', '一图看懂核心原理'), renderLessonVisualCard(currentStage, curLesson, openLightbox));
       sheet.append(dw);
     } else if (ls.diagram) {
       const dw = node('div', 'block-wrap');
@@ -3196,6 +3178,19 @@ function renderLectureRoadmap(outline) {
       cb.append(node('span', 'block-label', '参考代码 / SQL 手撕'), makeCodeWindow(q.code, detectCodeFilename(q.code, 'solution.py'), '复制代码'));
       ans.append(cb);
     }
+    if (q.kind === 'concept' && Number.isInteger(q.idx) && Number.isInteger(q.lessonIdx)) {
+      const pSrc = `课堂工坊/知识图解/L${q.idx}_${q.lessonIdx}.webp`;
+      const pCap = `${q.id} 原理图解速记 · ${q.q}`;
+      const pBtn = node('button', 'poster-fig iv-mini');
+      pBtn.type = 'button';
+      pBtn.onclick = () => openLightbox(pSrc, pCap);
+      const pImg = node('img');
+      pImg.src = pSrc; pImg.alt = pCap; pImg.loading = 'lazy';
+      const pBar = node('span', 'poster-cap');
+      pBar.append(node('span', '', '配套原理信息图'), node('span', '', '点击放大速记 ⤢'));
+      pBtn.append(pImg, pBar);
+      ans.append(pBtn);
+    }
     if (q.pitfall) {
       const pb = node('div'); pb.append(node('h4', '', q.kind === 'scenario' ? '踩坑红线' : '出处关联'), node('p', '', q.pitfall));
       ans.append(pb);
@@ -3839,12 +3834,14 @@ function renderLectureRoadmap(outline) {
     }
     if (/^https?:$/i.test(location.protocol) && 'caches' in window) {
       const cacheStatus = node('span', 'prog-sub', '');
-      const cacheBtn = control('一键离线缓存 77 节转写与截图', async () => {
+      const cacheBtn = control('一键离线缓存 33 张原理图解 + 77 节资料', async () => {
         cacheBtn.disabled = true;
         const urls = [];
+        courseLessons.forEach((c, si) => c.lessons.forEach((_, li) => urls.push(`课堂工坊/知识图解/L${si}_${li}.webp`)));
         Object.values(library).forEach(it => {
           if (it.has) urls.push('课堂工坊/逐课转写/' + it.id + '.js');
           if (it.pic) urls.push('课堂工坊/回看片段/' + it.id + '.jpg');
+          (it.slides || []).forEach(n => urls.push(`课堂工坊/章节配图/${it.id}_${n}.webp`));
         });
         let done = 0;
         const batch = 6;
